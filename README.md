@@ -86,3 +86,7 @@ The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 - The Play Store upload bundle must be signed with the owner's upload key. The Android OAuth configuration must also include the Play App Signing certificate SHA-1 for the installed Play version.
 - No automated application test suite or npm test script is configured yet.
 - No open-source license has been selected. Unless a license is added, do not assume the code is licensed for reuse.
+
+## Android debug APK
+
+Download the current debug build from [releases/MoneyMeter.apk](releases/MoneyMeter.apk). It is intended for testing and review. It is not release-signed and is not ready for Play Store upload. The filename is `MoneyMeter.apk`; the Android application ID remains `com.moneymeter.app`.
