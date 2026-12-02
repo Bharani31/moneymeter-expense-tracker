@@ -1,0 +1,88 @@
+# MoneyMeter
+
+MoneyMeter is an Android-first personal finance tracker with a responsive browser preview. The current project records income and expenses manually, calculates monthly summaries, and stores user-entered data locally. It has no application backend.
+
+The browser prototype was reviewed and Android packaging was later approved. This repository contains the React/Vite client and its Capacitor Android project. A Play Store release is not included: release signing requires an upload key owned and safely retained by the app owner.
+
+## Features
+
+- Dashboard with month navigation, income, expenses, savings, and category totals.
+- Manual expenses with amount, category, date, merchant/place, payment method, and optional description.
+- Salary and additional-income records with add, edit, and delete flows.
+- Transaction search, category management, monthly and category budgets, and recurring expense reminders.
+- Monthly analytics for income versus expenses, category distribution, daily spending, savings, and top merchants/categories.
+- Light, dark, and system themes.
+- Local persistence in browser storage or Android WebView storage.
+- User-initiated Google Drive backup and restore, plus monthly `.xlsx` expense export.
+- Android launcher icon and native Google authorization bridge.
+
+New installs start without financial demo transactions, income, budgets, or recurring records. Default expense categories are provided.
+
+## Technology
+
+- React 19, TypeScript, and Vite 8 for the UI and browser preview.
+- Capacitor 9 for Android packaging and a future iOS-capable project structure.
+- A small Java Capacitor plugin uses Google Play services authorization for Android Drive access.
+- `fflate` creates Excel-compatible `.xlsx` files in the browser.
+- No backend, cloud database, bank connection, receipt scanning, OCR, or automatic transaction capture.
+
+## Quick start
+
+Requirements: Node.js 22.12 or newer (Node.js 24 was used for the current build) and npm.
+
+```bash
+npm ci
+npm run dev
+```
+
+Vite prints the local preview URL, normally `http://localhost:5173`. To use the existing Google OAuth preview origin on port 5175:
+
+```bash
+npm run dev -- --port 5175
+```
+
+Create a production web bundle with:
+
+```bash
+npm run build
+```
+
+See [Development](docs/development.md) for the Android workflow and [Google Drive setup](docs/google-drive.md) for OAuth configuration.
+
+## Android development
+
+Install Android Studio with Android SDK Platform 37, then run:
+
+```bash
+npm run android:sync
+npm run android:open
+```
+
+Open the `android` project in Android Studio, select an emulator or connected device, and click **Run**. To build a local debug APK from PowerShell:
+
+```powershell
+Set-Location android
+.\gradlew.bat assembleDebug
+```
+
+The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`. Debug APKs are for development and review; they are not Play Store uploads.
+
+## Documentation
+
+- [Architecture and data flow](docs/architecture.md)
+- [Development setup](docs/development.md)
+- [Data model and calculations](docs/data-model.md)
+- [Google Drive backup and restore](docs/google-drive.md)
+- [Privacy and local data](docs/privacy.md)
+- [Android release and Play Console](docs/release.md)
+- [Project requirements](PROJECT_REQUIREMENTS.md)
+- [Contribution guide](CONTRIBUTING.md)
+
+## Current limitations
+
+- iOS packaging and iOS Google authorization are not implemented.
+- Browser storage and Android app storage are separate. Use the manual Drive backup/restore flow to transfer data between them.
+- Google Drive is user-initiated; there is no automatic backup or sync.
+- The Play Store upload bundle must be signed with the owner's upload key. The Android OAuth configuration must also include the Play App Signing certificate SHA-1 for the installed Play version.
+- No automated application test suite or npm test script is configured yet.
+- No open-source license has been selected. Unless a license is added, do not assume the code is licensed for reuse.
