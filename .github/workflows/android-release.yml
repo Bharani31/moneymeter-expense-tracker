@@ -41,7 +41,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android platform
-        run: sdkmanager "platforms;android-37" "platform-tools"
+        run: sdkmanager --channel=3 "platforms;android-37" "platform-tools"
 
       - name: Install dependencies and sync Capacitor
         run: |
