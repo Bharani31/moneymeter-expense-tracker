@@ -41,7 +41,7 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android platform
-        run: sdkmanager --channel=3 "platforms;android-37" "platform-tools"
+        run: android sdk install --canary platforms/android-37 platform-tools
 
       - name: Install dependencies and sync Capacitor
         run: |
@@ -74,4 +74,3 @@ jobs:
             This APK is debug-signed for local installation and review. It is not a Play Store upload. Play distribution requires an owner-signed Android App Bundle.
           files: release/MoneyMeter-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}.apk
           fail_on_unmatched_files: true
-
