@@ -17,3 +17,4 @@ export default function SettingsPanel({theme,setTheme,clientId,onClientIdChange,
     <section className="panel settings-panel"><div className="settings-heading"><div><span className="eyebrow">YOUR DATA</span><h3>Your MoneyMeter data stays on this device</h3><p>Transactions, income, categories, budgets, reminders, and theme are saved locally. Back up to Google Drive whenever you choose.</p></div></div><div className="settings-foot">MoneyMeter · Personal finance, thoughtfully tracked</div></section>
   </>;
 }
+
