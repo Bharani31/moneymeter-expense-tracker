@@ -21,3 +21,4 @@ The monthly expense workbook is generated in the browser/WebView and downloaded 
 ## Data minimization and scope
 
 Expense collection is manual. MoneyMeter does not scan receipts, run OCR, extract transactions automatically, track payments, or connect to banks. Recurring schedules remain reminders until the user confirms a separate expense entry.
+
