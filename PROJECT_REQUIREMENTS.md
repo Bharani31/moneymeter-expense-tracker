@@ -140,3 +140,55 @@ Complete the browser prototype and present it for user review. Do not start back
 - No backend services or remote app database have been started.
 - A Play Store upload is not complete. It requires an owner-controlled upload key, a signed app bundle, Play App Signing setup, and the corresponding Android OAuth certificate fingerprint for the Play-signed app.
 - Requirements in Sections 1–7 remain the product baseline. The mobile-packaging hold in Section 7 was satisfied by the later explicit user approval to begin Android packaging.
+
+## 9. Approved MoneyMeter Updates (2026-12-07)
+
+These user-approved updates extend the product baseline above. They remain within the existing local-first application scope and introduce no backend services.
+
+### 9.1 Monthly savings target
+
+- Let the user set a distinct savings target for each month.
+- Store targets locally and include them in local backup and restore.
+- Present the target separately from income and expenses. It is not an income or expense transaction and must never be added to those totals.
+- Dashboard and analytics remain expense-focused; detailed income and salary information belongs in Income Management.
+
+### 9.2 Fixed monthly salary
+
+- In Income Management, let users enable or disable a fixed salary and set its monthly amount.
+- On the first app open in each calendar month, beginning with the month the setting is enabled, add one salary income record dated on that month's first day. Opening the app on a later day in the month must still add it.
+- Use a unique per-month record key to prevent duplicate salary entries. Name each record with the month and final two year digits, for example `December_26_Salary`.
+- Store the fixed salary setting locally and in the user's own backup. No server-side scheduler is used.
+
+### 9.3 Mobile navigation and quick-add behavior
+
+- The Android-oriented bottom navigation contains Home, Income, Add Bill, History, and Fixed Expenses.
+- Add Bill keeps its existing manual expense-entry behavior. Closing its popup (including the Android X button) returns to the page that was already open.
+- Keep Analytics, Categories, Budgets, and Settings reachable from Home through a Manage area. Fixed Expenses replaces More in the bottom navigation.
+- Keep a mobile hamburger navigation drawer available, with Settings and the other application destinations accessible from it.
+
+### 9.4 Category customization
+
+- Users can edit the title and color of built-in and custom expense categories.
+- Renaming a category updates linked expenses, budgets, recurring reminders, and fixed expenses.
+- Built-in categories cannot be deleted. Deleting a custom category moves linked items to Other and removes its category budget.
+
+### 9.5 Fixed expenses
+
+- Add a Fixed Expenses destination for monthly obligations and this month's payable list, including payee, amount, due day, category, and payment method.
+- Support EMI and Non-EMI. EMI requires a positive whole-number term in months and appears only for that term; Non-EMI continues monthly until disabled.
+- A user must confirm a payment before one normal expense record is created. Use a per-item/per-month identifier to block duplicate payment records. Never create paid expense records automatically.
+- Keep existing manually configured recurring reminders available in the Fixed Expenses section and preserve their confirmation-before-expense behavior.
+- Persist fixed expense plans and payment records locally and include plans in Drive backup and restore.
+
+### 9.6 Prototype implementation boundary
+
+- Continue to keep all user-entered data on-device in browser/local app storage. Keep implementation modular and compatible with the existing Android wrapper.
+- The approved code changes may be built into the existing Android debug APK. This does not add backend services, transaction integrations, or Play Store release/signing readiness.
+
+### 9.7 Dashboard and income page refinements
+
+- Remove only the Home cards named “Expenses recorded” and “Places paid”. Keep “Spent this month” and “Top category” on Home, and retain only the Income summary cards “Total salary”, “Remaining balance”, and “Monthly savings target”. Remove “Additional income” and “Total expenses” from the Income summary grid; their values remain represented in the monthly income banner and other financial views.
+- Restyle the monthly income banner as a premium, theme-compatible card and leave a clear gap after the month selector.
+- Show fixed salary configuration as a compact status row after setup. Let users expand it to edit the amount and monthly auto-add setting.
+
+
