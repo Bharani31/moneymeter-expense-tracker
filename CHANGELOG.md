@@ -2,7 +2,11 @@
 
 Project changes are summarized here as MoneyMeter evolves from a browser prototype into an Android-first local finance tracker.
 
-## 2026-12-08 — Current approved application updates
+## MoneyMeter 1.1.0 source update — 8 December 2026
+
+Android `versionCode`: 2 · `versionName`: `1.1.0`.
+
+This source version contains the approved application updates listed below. A tagged GitHub Actions workflow builds and attaches the matching APK to the GitHub Release. See [the detailed update note](docs/updates-2026-12-08.md).
 
 - Restored the mobile hamburger drawer so Dashboard, Income, Add Expense, Transactions, Categories, Analytics, Budgets, Fixed Expenses, and Settings are reachable. The five-item bottom bar remains Home, Income, Add Bill, History, and Fixed.
 - Refined the Home screen to focus on spending. Removed only the “Expenses recorded” and “Places paid” metric cards; retained “Spent this month” and “Top category”.
@@ -17,8 +21,10 @@ Project changes are summarized here as MoneyMeter evolves from a browser prototy
 - Kept monthly Excel-compatible `.xlsx` expense export and user-initiated Google Drive backup/restore.
 - Documented the Google Drive production access limitation: the current OAuth project is in External / Testing. With the owner's current preference to avoid a paid domain, continue adding intended users as OAuth test users; public access for arbitrary Google accounts remains gated by Google's domain and app verification requirements. Manual file export/import is an alternative flow, but it is not Google Drive backup.
 - Android remains the primary target through Capacitor. The local debug APK is for installation and review; Play Store release still requires an owner-controlled signing key, Play App Signing setup, production OAuth configuration, and store release steps.
+- Set Android `versionCode` to `2` and `versionName` to `1.1.0`; set the web project package version to `1.1.0`.
+- Added a tag-triggered GitHub Actions workflow that builds `MoneyMeter-v1.1.0.apk` for the `v1.1.0` release. The generated APK is debug-signed for review and is not a Play Store upload.
 
-See [the detailed update note](docs/updates-2026-12-08.md) and [Google Drive setup](docs/google-drive.md).
+See [Google Drive setup](docs/google-drive.md).
 
 ## Existing application capabilities
 
