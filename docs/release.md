@@ -36,3 +36,4 @@ Confirm the current Play Console target API policy and complete the store listin
 ## Signing files
 
 Keystores and passwords are owner-controlled credentials. The repository ignores common signing file extensions and the local SDK configuration. Never commit a release key, credential properties file, OAuth token, or backup file.
+
