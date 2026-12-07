@@ -6,11 +6,14 @@ The browser prototype was reviewed and Android packaging was later approved. Thi
 
 ## Features
 
-- Dashboard with month navigation, income, expenses, savings, and category totals.
+- Expense-focused dashboard with month navigation, expense totals, category breakdown, and recent expenses.
 - Manual expenses with amount, category, date, merchant/place, payment method, and optional description.
 - Salary and additional-income records with add, edit, and delete flows.
+- Optional fixed monthly salary entry and a monthly savings target.
 - Transaction search, category management, monthly and category budgets, and recurring expense reminders.
-- Monthly analytics for income versus expenses, category distribution, daily spending, savings, and top merchants/categories.
+- Fixed monthly obligations with EMI/non-EMI schedules and user-confirmed payment recording.
+- Mobile hamburger drawer for all destinations, including Settings; Home and Income summaries follow the approved reduced-card layouts.
+- Monthly analytics for income versus expenses, category distribution, daily spending, remaining balance, and top merchants/categories.
 - Light, dark, and system themes.
 - Local persistence in browser storage or Android WebView storage.
 - User-initiated Google Drive backup and restore, plus monthly `.xlsx` expense export.
@@ -49,6 +52,12 @@ npm run build
 
 See [Development](docs/development.md) for the Android workflow and [Google Drive setup](docs/google-drive.md) for OAuth configuration.
 
+See the [8 December 2026 update note](docs/updates-2026-12-08.md) for the detailed current behavior and product decisions.
+
+## Public website drafts
+
+The `site/` directory contains draft MoneyMeter homepage, privacy policy, and terms pages for future Google OAuth production setup. The policy pages need owner review before publication. Google requires an externally available homepage and privacy policy on a domain the app owner can verify; the repository URL alone is not a substitute. See [Google Drive setup](docs/google-drive.md).
+
 ## Android development
 
 Install Android Studio with Android SDK Platform 37, then run:
@@ -86,7 +95,14 @@ The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 - The Play Store upload bundle must be signed with the owner's upload key. The Android OAuth configuration must also include the Play App Signing certificate SHA-1 for the installed Play version.
 - No automated application test suite or npm test script is configured yet.
 - No open-source license has been selected. Unless a license is added, do not assume the code is licensed for reuse.
+# Approved product behavior (2026-12-07)
 
-## Android debug APK
+- Android-oriented navigation: Home, Income, Add Bill, History, and Fixed Expenses. Analytics, Categories, Budgets, and Settings are reachable from Home's Manage area.
+- Home emphasizes spending. Income, fixed salary, and monthly savings targets are managed in Income Management.
+- Fixed salary entries are added once per month on first app open, dated on day one, when the user enables and configures the feature.
+- Fixed expenses support EMI/non-EMI plans and require the user to confirm each payment before creating an expense.
+- Default category names and colors are editable; renames update linked records and plans.
+- New settings and records are stored locally and included in the existing user-initiated Google Drive backup state.
 
-Download the current debug build from [releases/MoneyMeter.apk](releases/MoneyMeter.apk). It is intended for testing and review. It is not release-signed and is not ready for Play Store upload. The filename is `MoneyMeter.apk`; the Android application ID remains `com.moneymeter.app`.
+
+
