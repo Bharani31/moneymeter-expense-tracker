@@ -61,3 +61,4 @@ New browser profiles and new Android installs start with no income, expenses, bu
 - **Android cannot find SDK/JDK:** open the Android project through Android Studio and allow its Gradle sync to use the configured SDK and bundled JDK.
 - **Android Drive authorization fails after changing signature:** add the signing certificate SHA-1 for the installed build to an Android OAuth client in Google Cloud.
 - **Android app still shows an older UI:** run `npm run android:sync`, rebuild/reinstall the app, and clear only the app data if intentionally resetting its local records.
+
