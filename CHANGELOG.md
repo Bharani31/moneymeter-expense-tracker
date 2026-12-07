@@ -22,7 +22,7 @@ This source version contains the approved application updates listed below. A ta
 - Documented the Google Drive production access limitation: the current OAuth project is in External / Testing. With the owner's current preference to avoid a paid domain, continue adding intended users as OAuth test users; public access for arbitrary Google accounts remains gated by Google's domain and app verification requirements. Manual file export/import is an alternative flow, but it is not Google Drive backup.
 - Android remains the primary target through Capacitor. The local debug APK is for installation and review; Play Store release still requires an owner-controlled signing key, Play App Signing setup, production OAuth configuration, and store release steps.
 - Set Android `versionCode` to `2` and `versionName` to `1.1.0`; set the web project package version to `1.1.0`.
-- Added a tag-triggered GitHub Actions workflow that builds `MoneyMeter-v1.1.0.apk` for the `v1.1.0` release. The generated APK is debug-signed for review and is not a Play Store upload.
+- Added tag-push and manual GitHub Actions triggers to build `MoneyMeter-v1.1.0.apk` for the `v1.1.0` release. The generated APK is debug-signed for review and is not a Play Store upload.
 
 See [Google Drive setup](docs/google-drive.md).
 
