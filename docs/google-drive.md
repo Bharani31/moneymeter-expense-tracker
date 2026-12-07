@@ -23,6 +23,22 @@ The native Android flow uses Google Play services `AuthorizationClient` through 
 
 The debug SHA-1 works only for a debug-signed app. A locally signed release build has its upload-key SHA-1; an app installed from Play is signed with the Play App Signing certificate. Add the relevant SHA-1 to Google Cloud after the upload and Play signing certificates are available. The Android OAuth client ID is not pasted into the app's Settings screen.
 
+## Production access for all Google accounts
+
+The current OAuth project is configured as **External / Testing**, so only explicitly listed test users can authorize it. Moving beyond testing requires public production branding and URLs. Google requires a publicly accessible application homepage and privacy policy on a verified domain the app owner controls; include a Terms of Service link on the homepage as well. A GitHub repository URL by itself does not establish ownership of a domain.
+
+Draft pages are in [`site/`](../site/index.html), [`site/privacy.html`](../site/privacy.html), and [`site/terms.html`](../site/terms.html). They are not published or legally reviewed. Before release, the owner must provide and verify a domain, host these pages at stable HTTPS URLs, confirm the contact and policy text, add the domain in Google Auth Platform Branding, and complete any requested brand verification. In Data Access, declare only the `drive.file` scope used by the app.
+
+Google recommends a separate Cloud project for production rather than reusing the testing project. Create production Android OAuth clients for the certificate that will sign the distributed APK or Play App Signing build; the debug certificate is for debug builds only.
+
+### Current free-only decision (2026-12-08)
+
+The owner currently does not want to purchase a custom domain. Keep the existing OAuth project in **External / Testing** and add each intended family or friend account as a test user. This lets the known group use Google Drive backup while the app remains in Testing, subject to Google's testing limits and any consent warnings. It does not provide public access to arbitrary Google accounts.
+
+Google's public production flow still requires a homepage and privacy policy on a domain the app owner can verify, as described above. Free web hosting can serve these pages, but hosting does not give the owner a verified domain. Do not publish the draft pages or switch to production until the owner has chosen the publication/domain route and reviewed the policy text.
+
+If adding test users becomes inconvenient, a manual backup-file export/import flow could be evaluated as a separate feature. That would not be Google Drive sign-in or Drive backup, and is not the current implementation.
+
 ## User flow
 
 1. Open **Settings → Backup & Restore**.
@@ -43,3 +59,4 @@ The backup contains the MoneyMeter state (income and expense records, categories
 - **Access blocked while testing:** add the account as a test user or change the publishing configuration after meeting Google verification requirements.
 - **Android authorization error after signing:** verify package name and the installed app certificate SHA-1. Debug, upload, and Play App Signing certificates can differ.
 - **Backup API errors:** verify that the Drive API is enabled in the same Cloud project and the user granted the requested Drive scope.
+
