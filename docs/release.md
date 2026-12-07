@@ -33,7 +33,7 @@ For testing a locally signed bundle, the upload-key SHA-1 may also need an Andro
 
 ## Versioned GitHub APK
 
-Tagging a source commit as `v1.1.0` triggers `.github/workflows/android-release.yml`. GitHub Actions installs the Android SDK, builds the Capacitor Android project, and attaches `MoneyMeter-v1.1.0.apk` to the GitHub Release. This workflow uses the Android debug signing key, so its APK is for local installation and review only. It is not signed for Play Store distribution. A Play release still requires the owner's upload key and a signed Android App Bundle.
+Tagging a source commit as `v1.1.0` is configured to trigger `.github/workflows/android-release.yml`. If a tag push does not start the run automatically, open **Actions → Build MoneyMeter APK → Run workflow** and enter `v1.1.0` as the release tag. GitHub Actions installs the Android SDK, builds the Capacitor Android project, and attaches `MoneyMeter-v1.1.0.apk` to the GitHub Release. This workflow uses the Android debug signing key, so its APK is for local installation and review only. It is not signed for Play Store distribution. A Play release still requires the owner's upload key and a signed Android App Bundle.
 
 Confirm the current Play Console target API policy and complete the store listing, privacy policy, Data safety, content rating, and developer account requirements before publishing. Those Play Console tasks are outside this repository's current build setup.
 
