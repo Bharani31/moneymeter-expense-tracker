@@ -1,14 +1,38 @@
 # Changelog
 
-Project changes are summarized here as the reviewed prototype becomes an Android application.
+Project changes are summarized here as MoneyMeter evolves from a browser prototype into an Android-first local finance tracker.
 
-## Unreleased
+## 2026-12-08 — Current approved application updates
 
-- Documented the browser prototype, local storage model, Android/Capacitor structure, Google Drive setup, and Play release process.
+- Restored the mobile hamburger drawer so Dashboard, Income, Add Expense, Transactions, Categories, Analytics, Budgets, Fixed Expenses, and Settings are reachable. The five-item bottom bar remains Home, Income, Add Bill, History, and Fixed.
+- Refined the Home screen to focus on spending. Removed only the “Expenses recorded” and “Places paid” metric cards; retained “Spent this month” and “Top category”.
+- Simplified the Income summary grid to “Total salary”, “Remaining balance”, and “Monthly savings target”. Salary and additional income remain visible in the monthly income banner and income records.
+- Refined the Income banner and fixed-salary controls: the banner is theme-aware with space after the month selector, and salary setup collapses to a compact status row after saving.
+- Added fixed monthly salary settings. When enabled, the app adds one salary record for the current month on the first app open in that month, even if first opened later. A per-month record ID prevents duplicates; the generated name follows `Month_YY_Salary`.
+- Added monthly fixed-expense plans with EMI and Non-EMI options, payee and due details, and a payable list. EMI plans use a whole-number month term. A payment creates a normal expense only after the user confirms it, with a per-plan/per-month duplicate guard.
+- Kept recurring expense reminders available alongside fixed expenses. Reminders do not create paid transactions without user confirmation.
+- Enabled editing the title and color of built-in and custom categories. Category renames update linked expenses, budgets, recurring reminders, and fixed plans. Built-in categories cannot be deleted; deleting a custom category moves linked records to Other and removes its category budget.
+- Added a per-month savings target as a separate goal. Savings remains a derived balance and is not counted again as income or expense.
+- Preserved local-first storage for user-entered data and removed known legacy demo transactions during migration while retaining user-created records. Browser and Android app storage remain separate.
+- Kept monthly Excel-compatible `.xlsx` expense export and user-initiated Google Drive backup/restore.
+- Documented the Google Drive production access limitation: the current OAuth project is in External / Testing. With the owner's current preference to avoid a paid domain, continue adding intended users as OAuth test users; public access for arbitrary Google accounts remains gated by Google's domain and app verification requirements. Manual file export/import is an alternative flow, but it is not Google Drive backup.
+- Android remains the primary target through Capacitor. The local debug APK is for installation and review; Play Store release still requires an owner-controlled signing key, Play App Signing setup, production OAuth configuration, and store release steps.
 
-## Current prototype
+See [the detailed update note](docs/updates-2026-12-08.md) and [Google Drive setup](docs/google-drive.md).
 
-- Responsive React/Vite MoneyMeter interface with month navigation, manual income/expense entry, categories, analytics, budgets, recurring reminders, and Light/Dark/System themes.
-- Local browser/WebView persistence and monthly `.xlsx` expense export.
-- Optional browser Web OAuth and Android native Google Drive authorization for user-initiated backup/restore.
-- Android debug packaging through Capacitor. A Play-ready signed release still requires the app owner's upload key and Play App Signing OAuth certificate setup.
+## Existing application capabilities
+
+- Responsive React/Vite browser preview with month navigation and mobile-oriented navigation.
+- Manual income and expense records, transaction editing/deletion, category management, analytics, budgets, and recurring reminders.
+- Light, dark, and system themes with a saved preference.
+- Browser/WebView local persistence, monthly `.xlsx` export, and user-initiated Drive backup/restore.
+- Capacitor Android project with native Google authorization for Drive operations.
+
+## Deferred / not implemented
+
+- Backend services, remote app database, and automatic cloud sync.
+- iOS packaging and native iOS Google authorization.
+- Google Drive access for all accounts while the OAuth project remains in Testing.
+- Play Store release signing and publication.
+- Bank integrations, automatic transaction capture, receipt scanning, and OCR.
+
