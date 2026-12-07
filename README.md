@@ -4,7 +4,7 @@ MoneyMeter is an Android-first personal finance tracker with a responsive browse
 
 The browser prototype was reviewed and Android packaging was later approved. This repository contains the React/Vite client and its Capacitor Android project. A Play Store release is not included: release signing requires an upload key owned and safely retained by the app owner.
 
-**Current source version: MoneyMeter 1.1.0** (`versionCode` 2, `versionName` `1.1.0`). This version records the latest navigation, income, category, and fixed-expense updates. See the [changelog](CHANGELOG.md) and [detailed update note](docs/updates-2026-12-08.md). Tag `v1.1.0` to build and publish the versioned APK through GitHub Actions; it will be debug-signed for review, not for Play Store upload.
+**Current source version: MoneyMeter 1.1.0** (`versionCode` 2, `versionName` `1.1.0`). This version records the latest navigation, income, category, and fixed-expense updates. See the [changelog](CHANGELOG.md) and [detailed update note](docs/updates-2026-12-08.md). A tagged build is configured in GitHub Actions. If a tag push does not start it automatically, run **Build MoneyMeter APK** from the Actions page with tag `v1.1.0`; it will be debug-signed for review, not for Play Store upload.
 
 ## Features
 
