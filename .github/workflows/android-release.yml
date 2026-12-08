@@ -9,7 +9,7 @@ on:
       release_tag:
         description: Existing version tag to build and attach the APK to
         required: true
-        default: v1.1.0
+        default: v1.2.0
         type: string
 
 permissions:
@@ -74,3 +74,4 @@ jobs:
             This APK is debug-signed for local installation and review. It is not a Play Store upload. Play distribution requires an owner-signed Android App Bundle.
           files: release/MoneyMeter-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}.apk
           fail_on_unmatched_files: true
+
