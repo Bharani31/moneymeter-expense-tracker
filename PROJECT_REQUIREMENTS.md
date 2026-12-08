@@ -191,4 +191,39 @@ These user-approved updates extend the product baseline above. They remain withi
 - Restyle the monthly income banner as a premium, theme-compatible card and leave a clear gap after the month selector.
 - Show fixed salary configuration as a compact status row after setup. Let users expand it to edit the amount and monthly auto-add setting.
 
+## 10. Approved MoneyMeter Updates (2026-12-08)
+
+These approved updates extend the existing local-first app requirements. They do not introduce a backend or change the Android-first platform and browser-preview decisions.
+
+### 10.1 Monthly savings deduction
+
+- Let the user set a monthly savings amount for each month.
+- Subtract that amount once when calculating available balance: `Available balance = Total Income - Recorded Expenses - Monthly Savings Amount`.
+- Keep savings displayed as a separately identified outflow. Do not create a duplicate purchase expense transaction or subtract the savings amount twice.
+- Save the amount locally and include it in backup and restore. Keep the selected month's value when the user switches months.
+
+### 10.2 Partial fixed-expense payments
+
+- Allow the user to record either full payment or partial payment for a fixed expense.
+- For each payment, capture the amount and payment date. Add only the amount paid as a normal expense transaction.
+- Keep the fixed expense outstanding until its recorded payments for that month reach the scheduled amount. Prevent overpayment and duplicate payment submissions.
+- The payment dialog must show the scheduled amount, paid-to-date amount, outstanding amount, and a history listing each payment date and amount.
+- Persist payment history locally, include it in Drive backup/restore, and migrate existing full-payment expense records into the history when possible.
+
+### 10.3 Fixed-expense persistence
+
+- Persist configured fixed-expense plans across app closure/restart and app updates. Preserve existing transactions and fixed plans during data migration.
+- Store plan and payment history together in the app's local state snapshot while continuing to read legacy local-storage keys. Do not clear app storage as part of an update.
+
+### 10.4 Mobile bottom navigation
+
+- Order the Android bottom navigation as **Home, Fixed expenses, Add Bill, Income, History**.
+- Keep all other destinations available through the existing navigation drawer.
+
+### 10.5 Income page summary
+
+- Show the selected month's available balance as the main amount in the primary Income card, with a matching balance label.
+- Preserve the month selector, monthly summary action, salary/additional-income breakdown, income management, and salary settings.
+- Remove the `Total salary` and `Remaining balance` secondary cards from the Income summary grid. Keep the monthly savings amount card.
+
 
