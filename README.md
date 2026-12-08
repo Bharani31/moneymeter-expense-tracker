@@ -4,16 +4,16 @@ MoneyMeter is an Android-first personal finance tracker with a responsive browse
 
 The browser prototype was reviewed and Android packaging was later approved. This repository contains the React/Vite client and its Capacitor Android project. A Play Store release is not included: release signing requires an upload key owned and safely retained by the app owner.
 
-**Current source version: MoneyMeter 1.1.0** (`versionCode` 2, `versionName` `1.1.0`). This version records the latest navigation, income, category, and fixed-expense updates. See the [changelog](CHANGELOG.md) and [detailed update note](docs/updates-2026-12-08.md). A tagged build is configured in GitHub Actions. If a tag push does not start it automatically, run **Build MoneyMeter APK** from the Actions page with tag `v1.1.0`; it will be debug-signed for review, not for Play Store upload.
+**Current source version: MoneyMeter 1.2.0** (`versionCode` 3, `versionName` `1.2.0`). This version adds partial fixed-expense payments with history, monthly savings deductions, improved fixed-expense persistence, the updated navigation order, and Income summary changes. See the [changelog](CHANGELOG.md), [1.2.0 update note](docs/updates-2026-12-08-v1.2.0.md), and [project requirements](PROJECT_REQUIREMENTS.md). A tagged build is configured in GitHub Actions. If a tag push does not start it automatically, run **Build MoneyMeter APK** from the Actions page with tag `v1.2.0`; it will be debug-signed for review, not for Play Store upload.
 
 ## Features
 
 - Expense-focused dashboard with month navigation, expense totals, category breakdown, and recent expenses.
 - Manual expenses with amount, category, date, merchant/place, payment method, and optional description.
 - Salary and additional-income records with add, edit, and delete flows.
-- Optional fixed monthly salary entry and a monthly savings target.
+- Optional fixed monthly salary entry and a monthly savings deduction that reduces available balance.
 - Transaction search, category management, monthly and category budgets, and recurring expense reminders.
-- Fixed monthly obligations with EMI/non-EMI schedules and user-confirmed payment recording.
+- Fixed monthly obligations with EMI/non-EMI schedules, full or partial payment recording, outstanding amounts, and payment history.
 - Mobile hamburger drawer for all destinations, including Settings; Home and Income summaries follow the approved reduced-card layouts.
 - Monthly analytics for income versus expenses, category distribution, daily spending, remaining balance, and top merchants/categories.
 - Light, dark, and system themes.
