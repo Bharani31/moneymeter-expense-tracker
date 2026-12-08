@@ -67,11 +67,16 @@ jobs:
         with:
           tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
           name: MoneyMeter ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-          generate_release_notes: true
+          generate_release_notes: false
           body: |
-            MoneyMeter ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }} Android build.
+            MoneyMeter ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }} includes:
 
-            This APK is debug-signed for local installation and review. It is not a Play Store upload. Play distribution requires an owner-signed Android App Bundle.
+            - Monthly savings deductions that reduce the available balance once.
+            - Full and partial fixed-expense payments with amount/date history and outstanding balance.
+            - More reliable local persistence and backup/restore for fixed-expense payment history.
+            - Updated mobile navigation and Income summary layout.
+
+            The APK is debug-signed for local installation and review, not Play Store distribution. Play distribution requires an owner-signed Android App Bundle.
           files: release/MoneyMeter-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}.apk
           fail_on_unmatched_files: true
 
