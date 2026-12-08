@@ -5,6 +5,7 @@ export type Category = { name:string; color:string; icon:string; custom?:boolean
 export type Budget = { id:string; category:string; amount:number; month:string };
 export type Recurring = { id:string; title:string; amount:number; category:string; merchant:string; frequency:string; nextDate:string; method:string };
 export type FixedExpense = { id:string; title:string; amount:number; category:string; merchant:string; dueDay:number; method:string; plan:'EMI'|'Non-EMI'; months:number|null; startMonth:string; enabled:boolean };
+export type FixedPayment = { id:string; fixedExpenseId:string; month:string; amount:number; date:string; expenseId:string };
 
 export const defaults:Category[] = [
   {name:'Food & Dining',color:'#ee9d6b',icon:'◒'}, {name:'Transport',color:'#83a9dc',icon:'↗'},
