@@ -2,6 +2,17 @@
 
 Project changes are summarized here as MoneyMeter evolves from a browser prototype into an Android-first local finance tracker.
 
+## MoneyMeter 1.2.0 update — 8 December 2026
+
+Android `versionCode`: 3 · `versionName`: `1.2.0`.
+
+- Added partial fixed-expense payments, payment dates, outstanding-balance tracking, and a payment history in the payment dialog. Each payment creates an expense for the amount actually paid.
+- Made monthly savings amount reduce the selected month's available balance once, while keeping it separate from purchase transactions and ordinary expense totals.
+- Added a single local-state snapshot and legacy-key migration for fixed-expense plans and payment history. Existing full-payment records are migrated into the new history when their plans are present; backup/restore carries the new payment history.
+- Reordered mobile navigation to Home, Fixed expenses, Add Bill, Income, and History.
+- Changed the primary Income card to show remaining balance and removed the Total salary and Remaining balance secondary cards; kept the savings amount card and income breakdown.
+- Updated the project requirements and release documentation. The GitHub Actions workflow builds a debug-signed `MoneyMeter-v1.2.0.apk` for local review, not Play Store upload.
+
 ## MoneyMeter 1.1.0 source update — 8 December 2026
 
 Android `versionCode`: 2 · `versionName`: `1.1.0`.
