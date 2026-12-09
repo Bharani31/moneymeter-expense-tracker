@@ -80,3 +80,10 @@ button{transition:transform .18s ease,box-shadow .18s ease,background .18s ease,
 .dashboard-summary{grid-template-columns:repeat(2,minmax(0,1fr));margin:14px 0 16px}
 @media(max-width:760px){.mobile-menu{flex:0 0 34px}.mobile-drawer nav{overflow-y:auto;overscroll-behavior:contain}.drawer-scrim{border:0;padding:0}}
 
+.income-summary .savings-summary-card:last-child{grid-column:1/-1;width:100%;display:flex;align-items:center;justify-content:space-between;gap:18px;min-height:105px;padding:20px 24px;background:linear-gradient(110deg,var(--surface),color-mix(in srgb,var(--surface) 82%,var(--mint)));}
+.savings-summary-card>div{display:flex;flex-direction:column;gap:7px;min-width:0}
+.savings-summary-card>div>span{margin:0;font-size:11px}
+.savings-summary-card>div>small{color:var(--muted);font-size:10px}
+.savings-summary-card>b{margin:0 8px 0 auto;font:800 24px Manrope;white-space:nowrap;color:var(--text)}
+.income-summary .savings-summary-card::before{background:linear-gradient(90deg,#7662eb,#38b7b0,#79ca8c)}
+@media(max-width:760px){.income-summary .savings-summary-card:last-child{grid-column:1/-1;min-height:88px;padding:15px 17px}.savings-summary-card>div>span{font-size:10px}.savings-summary-card>div>small{font-size:9px}.savings-summary-card>b{font-size:20px}}

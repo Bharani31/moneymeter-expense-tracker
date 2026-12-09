@@ -1,6 +1,11 @@
+import {Capacitor,registerPlugin} from '@capacitor/core';
 import {strToU8,zipSync} from 'fflate';
 
 export type ExpenseExportRow={Date:string;'Amount (INR)':number;Category:string;'Merchant / Place':string;'Payment Method':string;Description:string};
+type NativeExportResult={filename:string;location:string;notificationShown:boolean};
+type FileExportPlugin={saveSpreadsheet(options:{filename:string;base64:string}):Promise<NativeExportResult>};
+const FileExport=registerPlugin<FileExportPlugin>('FileExport');
+const XLSX_MIME='application/vnd.openxmlformats-officedocument.spreadsheetml.sheet';
 const xmlEscape=(value:string)=>value.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;').replaceAll("'",'&apos;');
 const columnName=(number:number)=>{let name='';for(;number;number=Math.floor((number-1)/26))name=String.fromCharCode(65+(number-1)%26)+name;return name};
 const cell=(ref:string,value:string|number)=>typeof value==='number'?`<c r="${ref}"><v>${Number.isFinite(value)?value:0}</v></c>`:`<c r="${ref}" t="inlineStr"><is><t xml:space="preserve">${xmlEscape(value)}</t></is></c>`;
@@ -18,7 +23,12 @@ export function createExpenseWorkbook(rows:ExpenseExportRow[]):Uint8Array{
   return zipSync(entries,{level:6});
 }
 
-export function downloadExpenseWorkbook(rows:ExpenseExportRow[],filename:string):void{
-  const data=createExpenseWorkbook(rows),blob=new Blob([data],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'}),url=URL.createObjectURL(blob),anchor=document.createElement('a');
-  anchor.href=url;anchor.download=filename;anchor.click();URL.revokeObjectURL(url);
+const encodeBase64=(bytes:Uint8Array)=>{let binary='';for(let offset=0;offset<bytes.length;offset+=0x8000)binary+=String.fromCharCode(...bytes.subarray(offset,offset+0x8000));return btoa(binary)};
+
+export async function downloadExpenseWorkbook(rows:ExpenseExportRow[],filename:string):Promise<NativeExportResult|{filename:string;location:'browser downloads';notificationShown:false}>{
+  const data=createExpenseWorkbook(rows);
+  if(Capacitor.getPlatform()==='android')return FileExport.saveSpreadsheet({filename,base64:encodeBase64(data)});
+  const blob=new Blob([data],{type:XLSX_MIME}),url=URL.createObjectURL(blob),anchor=document.createElement('a');
+  anchor.href=url;anchor.download=filename;anchor.style.display='none';document.body.append(anchor);anchor.click();anchor.remove();window.setTimeout(()=>URL.revokeObjectURL(url),1500);
+  return {filename,location:'browser downloads',notificationShown:false};
 }

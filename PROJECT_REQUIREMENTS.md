@@ -187,7 +187,7 @@ These user-approved updates extend the product baseline above. They remain withi
 
 ### 9.7 Dashboard and income page refinements
 
-- Remove only the Home cards named “Expenses recorded” and “Places paid”. Keep “Spent this month” and “Top category” on Home, and retain only the Income summary cards “Total salary”, “Remaining balance”, and “Monthly savings target”. Remove “Additional income” and “Total expenses” from the Income summary grid; their values remain represented in the monthly income banner and other financial views.
+- Remove only the Home cards named “Expenses recorded” and “Places paid”. Keep “Spent this month” and “Top category” on Home. On Income, retain the monthly savings amount card; salary and additional income remain represented in the monthly income banner and income records.
 - Restyle the monthly income banner as a premium, theme-compatible card and leave a clear gap after the month selector.
 - Show fixed salary configuration as a compact status row after setup. Let users expand it to edit the amount and monthly auto-add setting.
 
@@ -226,4 +226,37 @@ These approved updates extend the existing local-first app requirements. They do
 - Preserve the month selector, monthly summary action, salary/additional-income breakdown, income management, and salary settings.
 - Remove the `Total salary` and `Remaining balance` secondary cards from the Income summary grid. Keep the monthly savings amount card.
 
+## 11. Approved MoneyMeter Update (2026-12-09)
+
+### 11.1 Savings card layout
+
+- Make the monthly savings amount secondary card span the full available row on mobile and wider layouts.
+- Use the available horizontal space to present the savings label, short helper text, and amount with clear visual hierarchy in both themes.
+
+### 11.2 Excel export on Android
+
+- Keep monthly expense export available in the browser preview using a normal `.xlsx` download.
+- In the Android app, save the workbook to the user's Downloads folder under `Downloads/MoneyMeter`.
+- Report success only after Android confirms the file was saved. Show a completion notification that opens the exported workbook when a compatible viewer is installed.
+- If Android notification permission is denied, still save the workbook and clearly tell the user where to find it.
+
+### 11.3 Unified transaction history
+
+- Show both expense and income records for the selected month in History.
+- Distinguish income from expenses through their existing positive/negative amount styling and transaction type labels.
+- Search expense records by merchant/place or category, and income records by source name or source type. Keep existing edit and delete actions functional for both record types.
+- Keep the Excel export limited to expenses; do not include income in the expense workbook.
+
+### 11.4 Android update signing
+
+- Build direct-install Android updates with the established local signing key used by the existing installation, and increase `versionCode` for each update.
+- Never distribute an APK signed by an ephemeral GitHub Actions debug key as an update. Keep the signing key local unless the owner explicitly configures a secure signing workflow.
+- Preserve app-private local data by keeping the application ID stable and signing updates with the same key.
+
+## 12. MoneyMeter 1.3.1 Follow-up (2026-12-09)
+
+- Default new manually entered income records to **Additional**; the user can still choose **Salary** explicitly.
+- During one-time migration of older local state and older Drive backups, keep auto-added fixed salary records as Salary and move other legacy Salary-typed records to Additional. Preserve amounts, dates, sources, descriptions, and record IDs; let the user edit a record's type afterward.
+- Keep Salary and Additional totals calculated only from each income record's type. The monthly income total remains their sum, and available balance continues to subtract expenses and savings once.
+- Make the monthly savings card span the full row with a CSS selector strong enough to override mobile last-card layout rules.
 

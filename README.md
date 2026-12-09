@@ -4,7 +4,7 @@ MoneyMeter is an Android-first personal finance tracker with a responsive browse
 
 The browser prototype was reviewed and Android packaging was later approved. This repository contains the React/Vite client and its Capacitor Android project. A Play Store release is not included: release signing requires an upload key owned and safely retained by the app owner.
 
-**Current source version: MoneyMeter 1.2.0** (`versionCode` 3, `versionName` `1.2.0`). This version adds partial fixed-expense payments with history, monthly savings deductions, improved fixed-expense persistence, the updated navigation order, and Income summary changes. See the [changelog](CHANGELOG.md), [1.2.0 update note](docs/updates-2026-12-08-v1.2.0.md), and [project requirements](PROJECT_REQUIREMENTS.md). A tagged build is configured in GitHub Actions. If a tag push does not start it automatically, run **Build MoneyMeter APK** from the Actions page with tag `v1.2.0`; it will be debug-signed for review, not for Play Store upload.
+**Current source version: MoneyMeter 1.3.1** (`versionCode` 5, `versionName` `1.3.1`). This follow-up corrects income classification defaults and legacy records, and fixes the full-width mobile savings card. See the [changelog](CHANGELOG.md), [1.3.1 update note](docs/updates-2026-12-09-v1.3.1.md), the [1.3.0 update note](docs/updates-2026-12-09-v1.3.0.md), and [project requirements](PROJECT_REQUIREMENTS.md). Direct-install APKs must be built using the established local signing key so they update existing installations and preserve local data. GitHub Actions validates the Android build but does not publish an APK with a temporary signing key.
 
 ## Features
 
@@ -14,6 +14,8 @@ The browser prototype was reviewed and Android packaging was later approved. Thi
 - Optional fixed monthly salary entry and a monthly savings deduction that reduces available balance.
 - Transaction search, category management, monthly and category budgets, and recurring expense reminders.
 - Fixed monthly obligations with EMI/non-EMI schedules, full or partial payment recording, outstanding amounts, and payment history.
+- Android monthly expense export saved in Downloads, with a completion notification and tap-to-open action.
+- Unified monthly History for income and expense records, including search by merchant, category, or income source.
 - Mobile hamburger drawer for all destinations, including Settings; Home and Income summaries follow the approved reduced-card layouts.
 - Monthly analytics for income versus expenses, category distribution, daily spending, remaining balance, and top merchants/categories.
 - Light, dark, and system themes.
@@ -105,6 +107,5 @@ The debug APK is written to `android/app/build/outputs/apk/debug/app-debug.apk`.
 - Fixed expenses support EMI/non-EMI plans and require the user to confirm each payment before creating an expense.
 - Default category names and colors are editable; renames update linked records and plans.
 - New settings and records are stored locally and included in the existing user-initiated Google Drive backup state.
-
 
 

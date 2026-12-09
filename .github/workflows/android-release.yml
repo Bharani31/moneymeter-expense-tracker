@@ -1,29 +1,21 @@
-name: Build MoneyMeter APK
+name: Validate MoneyMeter Android build
 
 on:
-  push:
-    tags:
-      - "v*"
+  pull_request:
+    branches:
+      - main
   workflow_dispatch:
-    inputs:
-      release_tag:
-        description: Existing version tag to build and attach the APK to
-        required: true
-        default: v1.2.0
-        type: string
 
 permissions:
-  contents: write
+  contents: read
 
 jobs:
-  build-apk:
-    name: Build versioned Android APK
+  validate-android:
+    name: Compile Android app (validation only)
     runs-on: ubuntu-latest
     steps:
-      - name: Check out tagged source
+      - name: Check out source
         uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref }}
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -48,35 +40,12 @@ jobs:
           npm ci
           npm run android:sync
 
-      - name: Build APK
+      - name: Compile debug variant for validation only
         working-directory: android
         run: |
           chmod +x gradlew
           ./gradlew assembleDebug
 
-      - name: Name APK for this version
-        env:
-          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-        run: |
-          [[ "$RELEASE_TAG" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
-          mkdir -p release
-          cp android/app/build/outputs/apk/debug/app-debug.apk "release/MoneyMeter-${RELEASE_TAG}.apk"
-
-      - name: Publish versioned GitHub Release
-        uses: softprops/action-gh-release@v2
-        with:
-          tag_name: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-          name: MoneyMeter ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-          generate_release_notes: false
-          body: |
-            MoneyMeter ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }} includes:
-
-            - Monthly savings deductions that reduce the available balance once.
-            - Full and partial fixed-expense payments with amount/date history and outstanding balance.
-            - More reliable local persistence and backup/restore for fixed-expense payment history.
-            - Updated mobile navigation and Income summary layout.
-
-            The APK is debug-signed for local installation and review, not Play Store distribution. Play distribution requires an owner-signed Android App Bundle.
-          files: release/MoneyMeter-${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}.apk
-          fail_on_unmatched_files: true
-
+      # GitHub-hosted runners create an ephemeral debug signing key. Never attach
+      # this validation APK to a release; distributable updates use the owner's
+      # established local signing key.

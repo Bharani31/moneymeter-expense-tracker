@@ -2,6 +2,23 @@
 
 Project changes are summarized here as MoneyMeter evolves from a browser prototype into an Android-first local finance tracker.
 
+## MoneyMeter 1.3.1 update — 9 December 2026
+
+Android `versionCode`: 5 · `versionName`: `1.3.1`.
+
+- Corrected income classification defaults: new manual income entries start as Additional, with Salary available as an explicit choice.
+- Migrated legacy manual income records saved as Salary to Additional once, while keeping automatically added fixed salary records as Salary. The migration preserves all amounts and record details and also runs when restoring older backups.
+- Fixed the savings card's mobile grid rule so it spans the complete row.
+
+## MoneyMeter 1.3.0 update — 9 December 2026
+
+Android `versionCode`: 4 · `versionName`: `1.3.0`.
+
+- Expanded the monthly savings amount card across the full row with a clearer label, helper text, and amount layout.
+- Updated History to show income and expenses together for the selected month. Search now includes merchants, categories, and income sources; edit and delete continue to work for both.
+- Kept Excel exports expense-only. Browser exports download in the browser; Android saves the workbook under `Downloads/MoneyMeter` and shows a tap-to-open completion notification when notification permission is allowed.
+- Built the direct-install APK using the established local Android debug signing key so existing local-key installs can update in place. The GitHub Actions workflow no longer publishes an APK signed with a temporary runner key.
+
 ## MoneyMeter 1.2.0 update — 8 December 2026
 
 Android `versionCode`: 3 · `versionName`: `1.2.0`.
@@ -52,4 +69,3 @@ See [Google Drive setup](docs/google-drive.md).
 - Google Drive access for all accounts while the OAuth project remains in Testing.
 - Play Store release signing and publication.
 - Bank integrations, automatic transaction capture, receipt scanning, and OCR.
-
