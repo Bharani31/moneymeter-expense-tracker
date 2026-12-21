@@ -29,7 +29,7 @@ For testing a locally signed bundle, the upload-key SHA-1 may also need an Andro
 - Minimum SDK: 26
 - Compile SDK: 37
 - Target SDK: 37
-- Current version: `versionCode 5`, `versionName 1.3.1` (MoneyMeter 1.3.1)
+- Current version: `versionCode 6`, `versionName 1.4.0` (MoneyMeter 1.4.0; category payment history)
 
 ## Versioned GitHub APK
 
