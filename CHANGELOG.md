@@ -2,6 +2,16 @@
 
 Project changes are summarized here as MoneyMeter evolves from a browser prototype into an Android-first local finance tracker.
 
+## MoneyMeter 1.4.0 update — 21 December 2026
+
+Android `versionCode`: 6 · `versionName`: `1.4.0`.
+
+- Category cards now open a complete payment history for the selected category across all months.
+- Category history shows total paid and payment count, with each expense's merchant/place, date, amount, and payment method.
+- Existing expense edit and delete actions remain available from the category history.
+- Category renames continue to update linked expense records, so the payment history follows the current category name.
+- See the [1.4.0 release notes](docs/updates-2026-12-21-v1.4.0.md).
+
 ## MoneyMeter 1.3.1 update — 9 December 2026
 
 Android `versionCode`: 5 · `versionName`: `1.3.1`.
